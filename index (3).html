@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fórmula General</title>
+</head>
+<body>
+
+    <h1>Fórmula General</h1>
+
+    <p>Valor de a:</p>
+    <input type="number" id="a">
+
+    <p>Valor de b:</p>
+    <input type="number" id="b">
+
+    <p>Valor de c:</p>
+    <input type="number" id="c">
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            var a = Number(document.getElementById("a").value);
+            var b = Number(document.getElementById("b").value);
+            var c = Number(document.getElementById("c").value);
+
+            // Formula general
+            var discriminante = (b * b) - (4 * a * c);
+
+            if (discriminante < 0) {
+                document.getElementById("resultado").innerHTML = "No hay soluciones reales";
+            } else {
+                var x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                var x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+
+                document.getElementById("resultado").innerHTML =
+                    "x1 = " + x1 + "<br>" +
+                    "x2 = " + x2;
+            }
+        }
+    </script>
+
+</body>
+</html>
